@@ -21,6 +21,7 @@ import {
 } from './session.js';
 import { stageShot } from './shotDirector.js';
 import { drawFlightScreen } from './flightScreen.js';
+import { drawCoverScreen } from './coverScreen.js';
 import { drawTurnaroundScreen, turnaroundCardAt } from './turnaroundScreen.js';
 import { drawDebriefScreen, debriefButtonAt } from './debriefScreen.js';
 import { drawTitleScreen } from './titleScreen.js';
@@ -46,7 +47,8 @@ const seed = Number.isInteger(seedParam) ? seedParam : 9;
 
 function drawStaged(staged, t) {
   ctx.clearRect(0, 0, W, H);
-  if (staged.kind === 'cover' || staged.kind === 'cockpit') drawFlightScreen(ctx, staged.model, t);
+  if (staged.kind === 'cover') drawCoverScreen(ctx, staged.model, t);
+  else if (staged.kind === 'cockpit') drawFlightScreen(ctx, staged.model, t);
   else if (staged.kind === 'turnaround') drawTurnaroundScreen(ctx, staged.model, t);
   else if (staged.kind === 'debrief') drawDebriefScreen(ctx, staged.model, t);
   else drawTitleScreen(ctx, staged.model, t);
